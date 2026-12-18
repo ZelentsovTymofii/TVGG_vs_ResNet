@@ -1,5 +1,5 @@
 # TVGG_vs_ResNet
-Build my own TinyVGG model and compared its results with ResNet50 model from ``torchvision``
+Build my own TinyVGG model and compared its results with ResNet50 model from ``torchvision.models``
 
 ### This project was created using **Python** and **PyTorch**. For this project I chose to use Caltech101 dataset from ``torchvision.datasets``. 
 You can find all the necessary information about the Caltech101 here: https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.Caltech101.html#torchvision.datasets.Caltech101
