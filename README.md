@@ -5,7 +5,7 @@ Build my own TinyVGG model and compared its results with ResNet50 model from ``t
 You can find all the necessary information about the Caltech101 here: https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.Caltech101.html#torchvision.datasets.Caltech101
 
 #### Main idea:
-The main idea of this project is to create my own Computer Vision model and then compared it to the already pretrained model. The main metrics used to compare both models are f1-score and weight_decay. 
+The main idea of this project is to create my own Computer Vision model and then compared it to the already pretrained model. The main metrics used to compare both models are accuracy and cross-entropy loss. Additionally, precision, recall and F1-score are used to evaluate class-wise classification performance.
 
 
 ### Main points in the notebook:
@@ -23,15 +23,14 @@ The main idea of this project is to create my own Computer Vision model and then
 
 ### Results of the experiment:
 After training, validating and testing both models I got the next results for them:
-* TVGG:
- Train accuracy: 92%| Test accuracy: 63%
- Train Loss: 0.2574| Test Loss: 2.3796
-* ResNet50:
- Train accuracy: 99.4%| Test accuracy: 94%
- Train Loss: 0.0463| Test Loss: 0.2030
+| Model | Train acc. | Validation acc. | Train Loss | Validation Loss |
+|---|:---:|:---:|:---:|:---:|
+|TVGG| 92%| 63%| 0.2574| 2.3796|
+|ResNet50| 99.4%| 94%| 0.0463| 0.2030|
 
 ### Interpratation of the results:
-TinyVGG, trained from scratch, reached 63% test accuracy. The gap between train (92%) and validation (64%) accuracy indicates overfitting, most likely because the dataset is small for 101 classes. It is also imbalanced: the 6 largest classes make up 34% of the training data. ResNet50 with a frozen pretrained backbone and a new classifier reached X%, showing the benefit of transfer learning.
+TinyVGG, trained from scratch, reached 63% test accuracy. The gap between train (92%) and validation (65%) accuracy indicates overfitting, most likely because the dataset is small for 101 classes. It is also imbalanced: the 6 largest classes make up 34% of the training data. ResNet50 with a frozen pretrained backbone and a new classifier reached 94%, showing the benefit of transfer learning.
+
 ### Programming language:
 * Python
 ### Packeges and libraries:
@@ -40,7 +39,7 @@ TinyVGG, trained from scratch, reached 63% test accuracy. The gap between train 
 * matplotlib.pyplot; seaborn (0.13.2)
 * numpy (2.4.6); random
 * shutil
-* PIL
+* Pillow
 * os
 * scikit-learn
 * tqdm (optional, remove from the code if needed)
@@ -55,4 +54,5 @@ pip install torch torchvision matplotlib seaborn numpy pillow scikit-learn tqdm 
 
 Then run the notebook. A **GPU** is recommended. The dataset is downloaded to `/data/caltech` (change `ROOT` if needed). The `train` and `test` folders are recreated on every run.
 
-**Do note:** that a Caltech101 dataset will be downloaded to your main driver with a ROOT path when you first start a notebook.
+> [!Important]
+> **Do note:** that a Caltech101 dataset will be downloaded to your main driver with a ROOT path when you first start a notebook.
