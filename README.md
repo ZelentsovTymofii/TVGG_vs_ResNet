@@ -24,14 +24,14 @@ The main idea of this project is to create my own Computer Vision model and then
 ### Results of the experiment:
 After training, validating and testing both models I got the next results for them:
 * TVGG:
- Train accuracy: | Test accuracy:
- Train Loss: | Test Loss:
+ Train accuracy: 92%| Test accuracy: 63%
+ Train Loss: 0.2574| Test Loss: 2.3796
 * ResNet50:
- Train accuracy: | Test accuracy:
- Train Loss: | Test Loss:
+ Train accuracy: 99.4%| Test accuracy: 94%
+ Train Loss: 0.0463| Test Loss: 0.2030
 
 ### Interpratation of the results:
-TinyVGG, trained from scratch, reached X% test accuracy. The gap between train (X%) and validation (X%) accuracy indicates overfitting, most likely because the dataset is small for 101 classes. It is also imbalanced: the 6 largest classes make up 27% of the training data. ResNet50 with a frozen pretrained backbone and a new classifier reached X%, showing the benefit of transfer learning.
+TinyVGG, trained from scratch, reached 63% test accuracy. The gap between train (92%) and validation (64%) accuracy indicates overfitting, most likely because the dataset is small for 101 classes. It is also imbalanced: the 6 largest classes make up 34% of the training data. ResNet50 with a frozen pretrained backbone and a new classifier reached X%, showing the benefit of transfer learning.
 ### Programming language:
 * Python
 ### Packeges and libraries:
